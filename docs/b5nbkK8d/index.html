@@ -128,6 +128,10 @@
   <span class="th"><img src="assets/projects/pico-pong/cover.webp" alt="" width="2400" height="1500" loading="lazy" decoding="async"></span>
   <span><span class="meta sc">Spring 2025</span><span class="h4">Pico Pong</span><span class="p">Pong in C on a Raspberry Pi Pico 2 W, with interrupt-driven buttons and a computer opponent</span></span>
 </button>
+<button class="entry" type="button" data-open="pico-vault" data-reveal>
+  <span class="th"><img src="assets/projects/pico-vault/cover.webp" alt="" width="2400" height="1500" loading="lazy" decoding="async"></span>
+  <span><span class="meta sc">Spring 2025</span><span class="h4">Pico Password Vault</span><span class="p">A password manager in C for a Raspberry Pi Pico 2 W, driven entirely by two buttons</span></span>
+</button>
 <button class="entry" type="button" data-open="phonics" data-reveal>
   <span class="th"><img src="assets/projects/phonics/cover.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span>
   <span><span class="meta sc">2022 – 2023</span><span class="h4">Phonics Teaching and Learning Tool</span><span class="p">Assessment and progress tracking for Key Stage 1 phonics</span></span>
@@ -343,6 +347,27 @@
 
 <nav class="pager" aria-label="More projects">
   <button type="button" data-open="runway"><span class="sc">Previous</span><b>Runway Redeclaration Tool</b></button>
+  <button type="button" data-open="pico-vault"><span class="sc">Next</span><b>Pico Password Vault</b></button>
+</nav></template>
+<template id="p-pico-vault" data-crumb="Academic · Pico Password Vault">
+<p class="kicker sc">Academic · Spring 2025</p>
+<h1 class="r-title" tabindex="-1">Pico Password Vault</h1>
+<div class="standfirst"><p>A password vault written in C for a Raspberry Pi Pico 2 W and a Waveshare OLED: a PIN screen, four on-screen keyboards navigated with just two buttons, and a separate password store designed to sit in the RP2350&rsquo;s secure memory.</p></div>
+<dl class="facts"><div><dt class="sc">Context</dt><dd>University module</dd></div><div><dt class="sc">When</dt><dd>Spring 2025</dd></div><div><dt class="sc">Team</dt><dd>Solo</dd></div><div><dt class="sc">Status</dt><dd>TrustZone isolation not completed</dd></div><div><dt class="sc">Built with</dt><dd>C, Raspberry Pi Pico SDK, RP2350, Embedded systems, GPIO interrupts, Debouncing, State machines, SPI, Memory isolation</dd></div></dl>
+<div class="prose"><p>Built for the same university module as Pico Pong, the vault is a screen-based state machine: a PIN lock screen, a menu, four on-screen keyboards (lowercase, uppercase, numbers and punctuation, and symbols), and a confirmation screen for saving a password with its account name. With only two buttons, one moves the cursor down, the other moves it across, and pressing both together selects; the highlighted key flashes so you can see where you are.</p>
+<figure class="fig"><button type="button" class="fig-open" aria-label="Open figure 1 full screen"><img src="assets/projects/pico-vault/entry.webp" alt="Adding an entry: typing on the lowercase keyboard, then confirming the password and account before saving. Drawn by the vault's own drawing code, with made-up example text." width="1600" height="1150" loading="lazy" decoding="async"></button><figcaption><b>Fig. 1</b><span class="cap">Adding an entry: typing on the lowercase keyboard, then confirming the password and account before saving. Drawn by the vault's own drawing code, with made-up example text.</span><span class="k sc">Rendered from the real code</span></figcaption></figure>
+<p>Both buttons are read through GPIO interrupts with software debouncing: a press within 100 ms of the last one is ignored, and a latch stops a two-button press from being handled more than once while the buttons are held. Every write into a text buffer is checked against the buffer&rsquo;s fixed size.</p>
+<p>The second part of the project aimed to keep stored passwords out of reach of the rest of the program, using the RP2350&rsquo;s TrustZone security extension. I wrote the password store (fixed slots for up to 50 entries, rejecting duplicate account names) to live in secure memory, with a small set of gateway functions as the only way in from the user interface, and set up separate secure and non-secure firmware builds with their own linker scripts. I couldn&rsquo;t get the TrustZone split working: the RP2350&rsquo;s documentation for it hadn&rsquo;t been released at the time, so the store never ran isolated in a secure world.</p></div><section class="keypoints"><h2 class="sc">Key points</h2><ul>
+<li>Written in C against the Raspberry Pi Pico SDK for the Pico 2 W (RP2350).</li>
+<li>A PIN pad and four on-screen keyboards, all navigated with two buttons: one for down, one for across, both together to select.</li>
+<li>Interrupt-driven input with 100 ms debouncing, and a latch so a held two-button press is handled only once.</li>
+<li>Bounds-checked string handling into fixed-size buffers.</li>
+<li>A password store with add, delete, count and lookup, designed for secure memory behind gateway functions.</li>
+<li>Separate secure and non-secure firmware builds with their own linker scripts; the TrustZone isolation itself was not completed.</li>
+</ul></section><section class="extra"><h2 class="sc">Gallery</h2><div class="prose"><figure class="fig wide"><button type="button" class="fig-open" aria-label="Open figure 2 full screen"><img src="assets/projects/pico-vault/cover.webp" alt="The vault's screens: the PIN lock, the main menu, a keyboard, and saving an entry. Example text only." width="2400" height="1500" loading="lazy" decoding="async"></button><figcaption><b>Fig. 2</b><span class="cap">The vault's screens: the PIN lock, the main menu, a keyboard, and saving an entry. Example text only.</span><span class="k sc">Rendered from the real code</span></figcaption></figure></div></section>
+
+<nav class="pager" aria-label="More projects">
+  <button type="button" data-open="pico-pong"><span class="sc">Previous</span><b>Pico Pong</b></button>
   <button type="button" data-open="phonics"><span class="sc">Next</span><b>Phonics Teaching and Learning Tool</b></button>
 </nav></template>
 <template id="p-phonics" data-crumb="Academic · Phonics Teaching and Learning Tool">
@@ -363,7 +388,7 @@
 <figure class="fig"><button type="button" class="fig-open" aria-label="Open figure 6 full screen"><img src="assets/projects/phonics/choose-assessment.webp" alt="Choosing an assessment or generating a target-words worksheet." width="1253" height="791" loading="lazy" decoding="async"></button><figcaption><b>Fig. 6</b><span class="cap">Choosing an assessment or generating a target-words worksheet.</span><span class="k sc">Screenshot</span></figcaption></figure></div></section>
 <p class="note"><a target="_blank" rel="noopener" href="https://github.com/Redumm/Phonics-Teaching-and-Learning-Tool">Code on GitHub</a></p>
 <nav class="pager" aria-label="More projects">
-  <button type="button" data-open="pico-pong"><span class="sc">Previous</span><b>Pico Pong</b></button>
+  <button type="button" data-open="pico-vault"><span class="sc">Previous</span><b>Pico Password Vault</b></button>
   <button type="button" data-open="stockweb"><span class="sc">Next</span><b>StockWeb</b></button>
 </nav></template>
 <template id="p-stockweb" data-crumb="Personal · StockWeb">
